@@ -274,12 +274,32 @@ VALUES (
 
 #### Date
 1. Get the customer_id, month, and year (in separate columns) of every purchase in the customer_purchases table.
+SELECT
+    customer_id,
+    strftime('%m', market_date) AS purchase_month,
+    strftime('%Y', market_date) AS purchase_year
+FROM
+    customer_purchases;
    
 **HINT**: you might need to search for strfrtime modifers sqlite on the web to know what the modifers for month and year are!
 
 2. Using the previous query as a base, determine how much money each customer spent in April 2022. Remember that money spent is `quantity*cost_to_customer_per_qty`.
    
 **HINTS**: you will need to AGGREGATE, GROUP BY, and filter...but remember, STRFTIME returns a STRING for your WHERE statement!!
+SELECT
+    customer_id,
+    strftime('%m', market_date) AS purchase_month,
+    strftime('%Y', market_date) AS purchase_year,
+    SUM(quantity * cost_to_customer_per_qty) AS total_amount_spent
+FROM
+    customer_purchases
+WHERE
+    strftime('%m', market_date) = '04'
+    AND strftime('%Y', market_date) = '2022'
+GROUP BY
+    customer_id,
+    purchase_month,
+    purchase_year;
 
 *** 
 
@@ -304,4 +324,9 @@ Consider, for example, concepts of fariness, inequality, social structures, marg
 
 ```
 Your thoughts...
+Databases and data systems implicitly have different values, assumptions and social structures embedded in them. Based on the article, it is almost a given that any database designer would lean into their values while designing a database except they intentionally decide not to do so. An example of value systems that I have encountered quite often around these systems comes from applying for grants in North America. Till date, sections on ethnic minorties still subsume people from Africa under the umbrella term "Blacks" whereas blacks is a term used to refer to mostly African_Americans.
+Situations like this may lead to under-sampling and mis-categorization and so, it is important for data sytems to seek ways to be transparent and accurate in their design. Having said that, there is also the aspect of certain value systems of say different groups that are very defining of who these groups are and so data systemes in these contexts tend to refect the values they hold. What is important is transparency and ensuring that there is no indirect victimization and/or discrimination due to these value systems.
+
+
+
 ```
