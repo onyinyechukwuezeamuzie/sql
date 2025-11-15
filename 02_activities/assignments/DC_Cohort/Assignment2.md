@@ -53,10 +53,12 @@ We want to create employee shifts, splitting up the day into morning and evening
 #### Prompt 3
 The store wants to keep customer addresses. Propose two architectures for the CUSTOMER_ADDRESS table, one that will retain changes, and another that will overwrite. Which is type 1, which is type 2? 
 
-**HINT:** search type 1 vs type 2 slowly changing dimensions. 
+**HINT:** search type 1 vs type 2 slowly changing dimensions.  
+
 
 ```
-Your answer...
+Table type 1 which overwrites old addresses of customers should have the following columns: customerID streetaddress, city, state, postalcode, and a column that keeps track of when customers' sdressees were last updated. If a customer moves, their old address will be updated in place hence ddeleting it. 
+For Table type 2, in addition to the columns in type 1 (apart from date modified), there should be extra columns that specifies the effective start and end dates of the customers' addresses. There should also probably be another column for indicating whther an address is a current address. When customers move, their new address would simply be inserted.
 ```
 
 ***
