@@ -44,17 +44,21 @@ Additionally, include a date table.
 There are several tools online you can use, I'd recommend [Draw.io](https://www.drawio.com/) or [LucidChart](https://www.lucidchart.com/pages/).
 
 **HINT:** You do not need to create any data for this prompt. This is a conceptual model only. 
+![First logical model](logical_model_bookstore.drawio.png)
 
 #### Prompt 2
 We want to create employee shifts, splitting up the day into morning and evening. Add this to the ERD.
+![First logical model](logical_model_bookstore_2.drawio.png)
 
 #### Prompt 3
 The store wants to keep customer addresses. Propose two architectures for the CUSTOMER_ADDRESS table, one that will retain changes, and another that will overwrite. Which is type 1, which is type 2? 
 
-**HINT:** search type 1 vs type 2 slowly changing dimensions. 
+**HINT:** search type 1 vs type 2 slowly changing dimensions.  
+
 
 ```
-Your answer...
+Table type 1 which overwrites old addresses of customers should have the following columns: customerID streetaddress, city, state, postalcode, and a column that keeps track of when customers' sdressees were last updated. If a customer moves, their old address will be updated in place hence ddeleting it. 
+For Table type 2, in addition to the columns in type 1 (apart from date modified), there should be extra columns that specifies the effective start and end dates of the customers' addresses. There should also probably be another column for indicating whther an address is a current address. When customers move, their new address would simply be inserted.
 ```
 
 ***
@@ -185,3 +189,4 @@ Consider, for example, concepts of labour, bias, LLM proliferation, moderating c
 ```
 Your thoughts...
 ```
+The one ethical issue that stands out to me is acknowldgement, that is, giving honour and acknowlegde whre it is due, whether it is the Mechanical Turk  tagging millions of images or the graduate students prowling newspaper clippings, or even a Professor's wife helping work on their project. It would seem that machines do all the work but the very basis of machine learning is as the author stated powered by humans. There  seems to be a certain disregard for human contributions to machine learning. Machine translation for many languages all over the world is still laden with errors becasue there simply isn't enough data to train the algorithms, and human labour is needed to to collect raw data from native speakers of those langauges because robots simply can't do it. I echo the author in saying that all things related to high technology start by hand.
