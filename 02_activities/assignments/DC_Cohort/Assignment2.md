@@ -189,3 +189,4 @@ Consider, for example, concepts of labour, bias, LLM proliferation, moderating c
 ```
 Your thoughts...
 ```
+The one ethical issue that stands out to me is acknowldgement, that is, giving honour and acknowlegde whre it is due, whether it is the Mechanical Turk  tagging millions of images or the graduate students prowling newspaper clippings, or even a Professor's wife helping work on their project. It would seem that machines do all the work but the very basis of machine learning is as the author stated powered by humans. There  seems to be a certain disregard for human contributions to machine learning. Machine translation for many languages all over the world is still laden with errors becasue there simply isn't enough data to train the algorithms, and human labour is needed to to collect raw data from native speakers of those langauges because robots simply can't do it. I echo the author in saying that all things related to high technology start by hand.
